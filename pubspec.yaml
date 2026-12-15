@@ -81,6 +81,9 @@ flutter:
     - assets/sounds/
     - assets/brand/
   fonts:
+    - family: UKIJTuz
+      fonts:
+        - asset: assets/fonts/UKIJTuz.ttf
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
