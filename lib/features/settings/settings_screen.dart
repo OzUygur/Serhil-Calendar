@@ -51,21 +51,25 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _header(context, l.language),
           // Instant language switch: the whole tree rebuilds and mirrors.
-          RadioGroup<String?>(
-            groupValue: s.languageCode,
-            onChanged: (v) {
-              Haptics.tap();
-              notifier.update((x) => v == null ? x.copyWith(clearLanguage: true) : x.copyWith(languageCode: v));
-            },
-            child: Column(children: [
-              RadioListTile<String?>(value: null, title: Text(l.systemLanguage)),
-              for (final e in languageNames.entries)
-                RadioListTile<String?>(
-                  value: e.key,
-                  title: Text(e.value, textDirection: e.key == 'ug' ? TextDirection.rtl : TextDirection.ltr),
-                  subtitle: Text(e.key == 'ug' ? 'RTL' : 'LTR'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: InputDecorator(
+              decoration: InputDecoration(border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  value: s.languageCode ?? '',
+                  items: [
+                    DropdownMenuItem(value: '', child: Text(l.systemLanguage)),
+                    for (final e in languageNames.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
+                  ],
+                  onChanged: (v) {
+                    Haptics.tap();
+                    notifier.update((x) => v == null || v.isEmpty ? x.copyWith(clearLanguage: true) : x.copyWith(languageCode: v));
+                  },
                 ),
-            ]),
+              ),
+            ),
           ),
           _header(context, l.theme),
           Padding(

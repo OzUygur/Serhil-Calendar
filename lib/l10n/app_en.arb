@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Kalindar",
+  "appTitle": "Serhil Calendar",
   "appTagline": "Smart calendar, goals & tasks",
   "navToday": "Today",
   "navCalendar": "Calendar",
@@ -427,7 +427,7 @@
   "dismiss": "Dismiss",
   "resetDemo": "Reload sample data",
   "about": "About",
-  "welcome": "Welcome to Kalindar",
+  "welcome": "Welcome to Serhil Calendar",
   "welcomeBody": "Plan your goals, organise your time and get things done — in Uyghur, English or Turkish.",
   "chooseLanguage": "Choose your language",
   "chooseRole": "Who are you planning for?",
@@ -482,6 +482,10 @@
   },
   "dailyVerse": "Verse & dua of the day",
   "anotherVerse": "Show another",
+  "dailyInsight": "Daily wisdom & knowledge",
+  "insightVerse": "Verse & dua",
+  "insightMath": "Math",
+  "insightScience": "Science",
   "priorityHint": "{n}. most important thing…",
   "@priorityHint": {
     "placeholders": {
@@ -508,8 +512,8 @@
   "waterGoalReached": "Water goal reached!",
   "allPrioritiesDone": "All priorities done — well done!",
   "dailyMotto": "Small daily steps lead to big changes",
-  "showDailyVerse": "Daily verse & dua",
-  "showDailyVerseBody": "Show a Qur'an verse or dua on the planner",
+  "showDailyVerse": "Daily knowledge card",
+  "showDailyVerseBody": "A verse or dua, a math formula and a science fact every day",
   "openPlanner": "Open planner",
   "focusMinutesPreset": "{minutes} min",
   "@focusMinutesPreset": {
@@ -532,7 +536,7 @@
       "count": {}
     }
   },
-  "backupInvalid": "This file is not a Kalindar backup",
+  "backupInvalid": "This file is not a Serhil Calendar backup",
   "account": "Account & sync",
   "accountIntro": "Sign in to sync your phone, tablet and the web, and to share calendars. Without an account everything stays on this device.",
   "signIn": "Sign in",

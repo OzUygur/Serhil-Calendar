@@ -178,9 +178,11 @@ class BrandLogo extends StatelessWidget {
   const BrandLogo({super.key, this.size = 48});
   final double size;
 
+  static const asset = 'assets/brand/logo_mark.png';
+
   @override
   Widget build(BuildContext context) =>
-      Image.asset('assets/brand/logo_mark.png', width: size, height: size, filterQuality: FilterQuality.medium);
+      Image.asset(asset, width: size, height: size, filterQuality: FilterQuality.medium);
 }
 
 /// "2 ☾ 27" wordmark from the printed calendar: the logo replaces the year's

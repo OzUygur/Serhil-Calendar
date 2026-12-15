@@ -112,7 +112,7 @@ class MonthGrid extends ConsumerWidget {
                           color: isSelected ? scheme.primary : (isToday ? scheme.primaryContainer.withValues(alpha: 0.5) : null),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Text(
                       '${day.day}',
                       style: TextStyle(
@@ -120,11 +120,13 @@ class MonthGrid extends ConsumerWidget {
                         fontWeight: isToday || !mini ? FontWeight.w700 : FontWeight.w500,
                         color: mini && isToday ? scheme.primary : numberColor,
                       ),
+                      strutStyle: StrutStyle(fontSize: mini ? 9 : 15, height: 1.0, forceStrutHeight: true),
                     ),
                     if (!mini && settings.showHijri)
                       Text(
                         '${hijri.fromGregorian(day).day}',
                         style: TextStyle(fontSize: 9, color: isSelected ? scheme.onPrimary.withValues(alpha: 0.8) : scheme.onSurfaceVariant),
+                        strutStyle: const StrutStyle(fontSize: 9, height: 1.0, forceStrutHeight: true),
                       ),
                     if (!mini)
                       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -137,7 +139,7 @@ class MonthGrid extends ConsumerWidget {
                             decoration: BoxDecoration(color: context.categoryColor(o.event.category), shape: BoxShape.circle),
                           ),
                       ]),
-                  ]),
+                  ])),
                 );
                 if (mini) return cell;
                 return DragTarget<TimelineDrag>(

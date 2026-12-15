@@ -9,17 +9,17 @@
 		<string>ug</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Kalindar uses your location to calculate travel time and send "Time to leave" alerts, and for accurate prayer times.</string>
+	<string>Serhil Calendar uses your location to calculate travel time and send "Time to leave" alerts, and for accurate prayer times.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Kalindar uses the microphone so you can add events and tasks by voice.</string>
+	<string>Serhil Calendar uses the microphone so you can add events and tasks by voice.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Kalindar turns what you say into calendar events and tasks.</string>
+	<string>Serhil Calendar turns what you say into calendar events and tasks.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>Kalindar can import events from and export events to your device calendars.</string>
+	<string>Serhil Calendar can import events from and export events to your device calendars.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Kalindar can import events from and export events to your device calendars.</string>
+	<string>Serhil Calendar can import events from and export events to your device calendars.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Kalindar can import birthdays from your contacts as yearly reminders.</string>
+	<string>Serhil Calendar can import birthdays from your contacts as yearly reminders.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -30,7 +30,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Kalindar</string>
+	<string>Serhil Calendar</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -38,7 +38,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>kalindar</string>
+	<string>Serhil Calendar</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

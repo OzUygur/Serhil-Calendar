@@ -1,0 +1,45 @@
+# Kalindar behind the server's existing Traefik (Dokploy). No ports are published:
+# Traefik routes https://$DOMAIN to the web container and handles certificates.
+#   cd /opt/kalindar/deploy && docker compose -f docker-compose.traefik.yml up -d --build
+name: kalindar
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    restart: unless-stopped
+    user: "10001:10001"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deploy/.env}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      DB_PATH: /data/kalindar.db
+      PORT: "8080"
+    volumes:
+      - ./data:/data
+    expose:
+      - "8080"
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    depends_on: [api]
+    volumes:
+      - ./Caddyfile.traefik:/etc/caddy/Caddyfile:ro
+    networks:
+      - default
+      - dokploy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.kalindar.rule=Host(`${DOMAIN:?set DOMAIN in deploy/.env}`)
+      - traefik.http.routers.kalindar.entrypoints=websecure
+      - traefik.http.routers.kalindar.tls.certresolver=letsencrypt
+      - traefik.http.services.kalindar.loadbalancer.server.port=80
+
+networks:
+  dokploy:
+    external: true
+    name: dokploy-network

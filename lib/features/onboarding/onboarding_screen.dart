@@ -44,14 +44,20 @@ class OnboardingScreen extends ConsumerWidget {
             const SizedBox(height: 28),
             Text(l.chooseLanguage, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
-            SegmentedButton<String>(
-              showSelectedIcon: false,
-              segments: [for (final e in languageNames.entries) ButtonSegment(value: e.key, label: Text(e.value))],
-              selected: {current},
-              onSelectionChanged: (v) {
-                Haptics.tap();
-                ref.read(settingsProvider.notifier).update((x) => x.copyWith(languageCode: v.first));
-              },
+            InputDecorator(
+              decoration: InputDecoration(border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  value: current,
+                  items: [for (final e in languageNames.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    Haptics.tap();
+                    ref.read(settingsProvider.notifier).update((x) => x.copyWith(languageCode: v));
+                  },
+                ),
+              ),
             ),
             const SizedBox(height: 24),
             Text(l.chooseRole, style: Theme.of(context).textTheme.titleMedium),

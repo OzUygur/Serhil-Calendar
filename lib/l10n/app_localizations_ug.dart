@@ -10,7 +10,7 @@ class AppLocalizationsUg extends AppLocalizations {
   AppLocalizationsUg([String locale = 'ug']) : super(locale);
 
   @override
-  String get appTitle => 'كالىندار';
+  String get appTitle => 'سەرخىل كالىندار';
 
   @override
   String get appTagline => 'ئەقىللىق كالىندار، نىشان ۋە ۋەزىپە';
@@ -939,7 +939,7 @@ class AppLocalizationsUg extends AppLocalizations {
   String get about => 'ھەققىدە';
 
   @override
-  String get welcome => 'كالىندارغا خۇش كەلدىڭىز';
+  String get welcome => 'سەرخىل كالىندارغا خۇش كەلدىڭىز';
 
   @override
   String get welcomeBody =>
@@ -1044,7 +1044,19 @@ class AppLocalizationsUg extends AppLocalizations {
   String get dailyVerse => 'كۈندىلىك دۇئا ۋە ئايەت';
 
   @override
-  String get anotherVerse => 'باشقا دۇئا / ئايەت كۆرۈش';
+  String get anotherVerse => 'باشقىسىنى كۆرۈش';
+
+  @override
+  String get dailyInsight => 'كۈندىلىك بىلىم';
+
+  @override
+  String get insightVerse => 'ئايەت ۋە دۇئا';
+
+  @override
+  String get insightMath => 'ماتېماتىكا';
+
+  @override
+  String get insightScience => 'پەن';
 
   @override
   String priorityHint(Object n) {
@@ -1099,10 +1111,11 @@ class AppLocalizationsUg extends AppLocalizations {
       'ھەر كۈنلۈك كىچىك قەدەملەر چوڭ ئۆزگىرىشلەرگە باشلايدۇ';
 
   @override
-  String get showDailyVerse => 'كۈندىلىك دۇئا ۋە ئايەت';
+  String get showDailyVerse => 'كۈندىلىك بىلىم كارتىسى';
 
   @override
-  String get showDailyVerseBody => 'پىلاندا بىر ئايەت ياكى دۇئا كۆرسىتىش';
+  String get showDailyVerseBody =>
+      'ھەر كۈنى بىر ئايەت ياكى دۇئا، بىر ماتېماتىكا فورمۇلاسى ۋە بىر پەن بىلىمى';
 
   @override
   String get openPlanner => 'پىلاننى ئېچىش';
@@ -1132,7 +1145,7 @@ class AppLocalizationsUg extends AppLocalizations {
   }
 
   @override
-  String get backupInvalid => 'بۇ ھۆججەت كالىندار زاپىسى ئەمەس';
+  String get backupInvalid => 'بۇ ھۆججەت سەرخىل كالىندار زاپىسى ئەمەس';
 
   @override
   String get account => 'ھېسابات ۋە ماسقەدەملەش';

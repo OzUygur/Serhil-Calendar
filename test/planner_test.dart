@@ -5,6 +5,7 @@ import 'package:kalindar/data/models/day_journal.dart';
 import 'package:kalindar/data/models/habit.dart';
 import 'package:kalindar/data/repositories/providers.dart';
 import 'package:kalindar/data/store/json_store.dart';
+import 'package:kalindar/features/planner/daily_facts.dart';
 import 'package:kalindar/features/planner/daily_verses.dart';
 import 'package:kalindar/services/backup_service.dart';
 
@@ -53,6 +54,21 @@ void main() {
         expect(v.meaningIn(lang), isNotEmpty);
         expect(v.titleIn(lang), isNotEmpty);
         expect(v.sourceIn(lang), isNotEmpty);
+      }
+    }
+  });
+
+  test('math formulas and science facts rotate and are fully translated', () {
+    for (final list in [mathFacts, scienceFacts]) {
+      expect(list, hasLength(7));
+      expect(identical(factFor(list, DateTime(2027, 1, 1)), factFor(list, DateTime(2027, 1, 2))), isFalse);
+      expect(identical(factFor(list, DateTime(2027, 1, 1), offset: 1), factFor(list, DateTime(2027, 1, 2))), isTrue);
+      for (final f in list) {
+        expect(f.formula, isNotEmpty);
+        for (final lang in ['ug', 'tr', 'en']) {
+          expect(f.title[lang], isNotEmpty, reason: '${f.formula} title $lang');
+          expect(f.meaning[lang], isNotEmpty, reason: '${f.formula} meaning $lang');
+        }
       }
     }
   });

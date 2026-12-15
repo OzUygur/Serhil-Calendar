@@ -11,6 +11,7 @@ import 'data/repositories/providers.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/shell/background_jobs.dart';
 import 'features/shell/home_shell.dart';
+import 'features/splash/app_splash.dart';
 import 'l10n/app_localizations.dart';
 
 /// Resolves the language actually in use (explicit choice or device).
@@ -46,6 +47,7 @@ class KalindarApp extends ConsumerWidget {
       theme: AppTheme.light(uyghur: uyghur),
       darkTheme: AppTheme.oledDark(uyghur: uyghur),
       themeAnimationDuration: const Duration(milliseconds: 250),
+      builder: (context, child) => AppSplash(child: child ?? const SizedBox.shrink()),
       home: settings.onboarded ? const BackgroundJobs(child: HomeShell()) : const OnboardingScreen(),
     );
   }

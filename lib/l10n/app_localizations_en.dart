@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Kalindar';
+  String get appTitle => 'Serhil Calendar';
 
   @override
   String get appTagline => 'Smart calendar, goals & tasks';
@@ -940,7 +940,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get about => 'About';
 
   @override
-  String get welcome => 'Welcome to Kalindar';
+  String get welcome => 'Welcome to Serhil Calendar';
 
   @override
   String get welcomeBody =>
@@ -1048,6 +1048,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anotherVerse => 'Show another';
 
   @override
+  String get dailyInsight => 'Daily wisdom & knowledge';
+
+  @override
+  String get insightVerse => 'Verse & dua';
+
+  @override
+  String get insightMath => 'Math';
+
+  @override
+  String get insightScience => 'Science';
+
+  @override
   String priorityHint(Object n) {
     return '$n. most important thing…';
   }
@@ -1098,10 +1110,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyMotto => 'Small daily steps lead to big changes';
 
   @override
-  String get showDailyVerse => 'Daily verse & dua';
+  String get showDailyVerse => 'Daily knowledge card';
 
   @override
-  String get showDailyVerseBody => 'Show a Qur\'an verse or dua on the planner';
+  String get showDailyVerseBody =>
+      'A verse or dua, a math formula and a science fact every day';
 
   @override
   String get openPlanner => 'Open planner';
@@ -1131,7 +1144,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get backupInvalid => 'This file is not a Kalindar backup';
+  String get backupInvalid => 'This file is not a Serhil Calendar backup';
 
   @override
   String get account => 'Account & sync';

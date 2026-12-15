@@ -25,11 +25,11 @@ abstract final class Brand {
   static const progressGradient = LinearGradient(colors: [aqua, lime]);
 }
 
-/// Fonts. Uyghur uses an Arabic-script face; drop `UKIJTuz.ttf` into
-/// `assets/fonts/` and register it in pubspec to prefer UKIJ Tuz.
+/// Fonts. Uyghur text uses UKIJ Tuz (assets/fonts/UKIJTuz.ttf); Noto Naskh
+/// Arabic covers any glyph it lacks.
 abstract final class AppFonts {
-  static const uyghur = 'NotoNaskhArabic';
-  static const uyghurFallback = ['UKIJ Tuz', 'NotoNaskhArabic'];
+  static const uyghur = 'UKIJTuz';
+  static const uyghurFallback = ['NotoNaskhArabic'];
 }
 
 /// Categorical colours (fixed order = EventCategory order), validated for

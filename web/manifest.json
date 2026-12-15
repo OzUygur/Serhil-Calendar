@@ -1,11 +1,11 @@
 {
-  "name": "Kalindar",
-  "short_name": "Kalindar",
+  "name": "Serhil Calendar",
+  "short_name": "Serhil Calendar",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#F1F7FF",
   "theme_color": "#39518F",
-  "description": "Smart calendar, goals & tasks · Akıllı takvim · ئەقىللىق كالىندار",
+  "description": "Smart calendar, goals & tasks · سەرخىل كالىندار",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [

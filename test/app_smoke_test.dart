@@ -37,6 +37,38 @@ void main() {
     });
   }
 
+  testWidgets('launch animation plays over the app, then gets out of the way', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(testApp(seededStore(role: UserRole.student, lang: 'tr'), splash: true));
+    await tester.pump(const Duration(milliseconds: 1200));
+    final l = AppLocalizations.of(tester.element(find.byType(NavigationBar)));
+    expect(find.text(l.appTagline), findsOneWidget, reason: 'splash shows the name and tagline');
+    await tester.pump(const Duration(milliseconds: 1200));
+    await settle(tester);
+    expect(find.text(l.appTagline), findsNothing);
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('daily card switches between verse, math and science', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(testApp(seededStore(role: UserRole.student, lang: 'en')));
+    await settle(tester);
+    final l = AppLocalizations.of(tester.element(find.byType(NavigationBar)));
+    await tester.scrollUntilVisible(find.text(l.insightMath), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text(l.insightMath));
+    await settle(tester);
+    expect(find.textContaining('='), findsWidgets);
+    await tester.tap(find.text(l.insightScience));
+    await settle(tester);
+    await tester.tap(find.text(l.anotherVerse));
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('every calendar view renders without errors (Uyghur RTL)', (tester) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;

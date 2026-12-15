@@ -11,6 +11,8 @@ import '../../core/widgets/common.dart';
 import '../../data/models/day_journal.dart';
 import '../../data/models/habit.dart';
 import '../../data/repositories/providers.dart';
+import '../../l10n/app_localizations.dart';
+import 'daily_facts.dart';
 import 'daily_verses.dart';
 
 /// Card with a coloured header ribbon, like the sections of a paper planner.
@@ -117,6 +119,11 @@ class _GradientBar extends StatelessWidget {
 // ------------------------------------------------------------------- verse ---
 
 /// Verse / dua of the day: Arabic with vowel marks, meaning, source.
+/// What the daily card shows.
+enum DailyKind { verse, math, science }
+
+/// Daily card: verse & dua, a math formula or a science fact. The tab that
+/// opens rotates by day; "show another" pages through the chosen kind.
 class VerseCard extends ConsumerStatefulWidget {
   const VerseCard({super.key, required this.day});
   final DateTime day;
@@ -126,15 +133,20 @@ class VerseCard extends ConsumerStatefulWidget {
 }
 
 class _VerseCardState extends ConsumerState<VerseCard> {
-  int _offset = 0;
+  late DailyKind _kind = DailyKind.values[widget.day.difference(DateTime(widget.day.year)).inDays % DailyKind.values.length];
+  final _offsets = {for (final k in DailyKind.values) k: 0};
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final lang = context.lang;
-    final verse = verseFor(widget.day, offset: _offset);
     final scheme = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final offset = _offsets[_kind]!;
+    final (index, total) = switch (_kind) {
+      DailyKind.verse => (dailyVerses.indexOf(verseFor(widget.day, offset: offset)), dailyVerses.length),
+      DailyKind.math => (mathFacts.indexOf(factFor(mathFacts, widget.day, offset: offset)), mathFacts.length),
+      DailyKind.science => (scienceFacts.indexOf(factFor(scienceFacts, widget.day, offset: offset)), scienceFacts.length),
+    };
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Container(
@@ -146,30 +158,35 @@ class _VerseCardState extends ConsumerState<VerseCard> {
           Row(children: [
             const BrandLogo(size: 26),
             const SizedBox(width: 8),
-            Expanded(child: Text(l.dailyVerse, style: const TextStyle(fontWeight: FontWeight.w800))),
-            Text('${dailyVerses.indexOf(verse) + 1} / ${dailyVerses.length}',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+            Expanded(child: Text(l.dailyInsight, style: const TextStyle(fontWeight: FontWeight.w800))),
+            Text('${index + 1} / $total', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
           ]),
-          const SizedBox(height: 6),
-          Pill(label: verse.titleIn(lang), color: Brand.aqua),
           const SizedBox(height: 8),
-          Text(
-            // The end-of-ayah sign needs an ayah number inside it; show the
-            // two verses on separate lines instead.
-            verse.arabic.replaceAll(' ۝ ', '\n'),
-            textAlign: TextAlign.center,
-            textDirection: TextDirection.rtl,
-            style: TextStyle(fontFamily: AppFonts.uyghur, fontSize: 22, height: 2, color: dark ? scheme.primary : Brand.navy, fontWeight: FontWeight.w600),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final k in DailyKind.values)
+              ChoiceChip(
+                visualDensity: VisualDensity.compact,
+                showCheckmark: false,
+                avatar: Icon(_kindIcon(k), size: 16, color: k == _kind ? scheme.onSecondaryContainer : _kindColor(k)),
+                label: Text(_kindLabel(l, k)),
+                selected: k == _kind,
+                onSelected: (_) {
+                  Haptics.tap();
+                  setState(() => _kind = k);
+                },
+              ),
+          ]),
+          const SizedBox(height: 10),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            transitionBuilder: (child, a) => FadeTransition(opacity: a, child: SizeTransition(sizeFactor: a, child: child)),
+            child: KeyedSubtree(key: ValueKey((_kind, offset)), child: _body(context)),
           ),
-          const SizedBox(height: 4),
-          Text(verse.meaningIn(lang), textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
-          const SizedBox(height: 4),
-          Text(verse.sourceIn(lang), textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
           Align(
             child: TextButton.icon(
               onPressed: () {
                 Haptics.tap();
-                setState(() => _offset++);
+                setState(() => _offsets[_kind] = offset + 1);
               },
               icon: const Icon(Icons.autorenew, size: 18),
               label: Text(l.anotherVerse),
@@ -178,6 +195,84 @@ class _VerseCardState extends ConsumerState<VerseCard> {
         ]),
       ),
     );
+  }
+
+  static IconData _kindIcon(DailyKind k) => switch (k) {
+        DailyKind.verse => Icons.menu_book_rounded,
+        DailyKind.math => Icons.functions_rounded,
+        DailyKind.science => Icons.science_outlined,
+      };
+
+  static Color _kindColor(DailyKind k) => switch (k) {
+        DailyKind.verse => Brand.aqua,
+        DailyKind.math => Brand.navy,
+        DailyKind.science => Brand.limeDeep,
+      };
+
+  static String _kindLabel(AppLocalizations l, DailyKind k) => switch (k) {
+        DailyKind.verse => l.insightVerse,
+        DailyKind.math => l.insightMath,
+        DailyKind.science => l.insightScience,
+      };
+
+  Widget _body(BuildContext context) {
+    final lang = context.lang;
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = dark ? scheme.primary : Brand.navy;
+    final offset = _offsets[_kind]!;
+    if (_kind == DailyKind.verse) {
+      final verse = verseFor(widget.day, offset: offset);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Align(alignment: AlignmentDirectional.centerStart, child: Pill(label: verse.titleIn(lang), color: Brand.aqua)),
+        const SizedBox(height: 8),
+        Text(
+          // The end-of-ayah sign needs an ayah number inside it; show the
+          // two verses on separate lines instead.
+          verse.arabic.replaceAll(' ۝ ', '\n'),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.rtl,
+          style: TextStyle(fontFamily: AppFonts.uyghur, fontSize: 22, height: 2, color: ink, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 4),
+        Text(verse.meaningIn(lang), textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: 4),
+        Text(verse.sourceIn(lang),
+            textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+      ]);
+    }
+    final fact = _kind == DailyKind.math ? factFor(mathFacts, widget.day, offset: offset) : factFor(scienceFacts, widget.day, offset: offset);
+    final color = _kindColor(_kind);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Align(alignment: AlignmentDirectional.centerStart, child: Pill(label: fact.titleIn(lang), color: dark ? scheme.secondary : color)),
+      const SizedBox(height: 10),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+        decoration: BoxDecoration(
+          color: (dark ? scheme.secondary : color).withValues(alpha: dark ? 0.12 : 0.07),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: (dark ? scheme.secondary : color).withValues(alpha: 0.25)),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          // Formulas always read left-to-right, also in Uyghur.
+          child: Text(
+            fact.formula,
+            textDirection: TextDirection.ltr,
+            style: TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
+              color: ink,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Text(fact.meaningIn(lang), textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+    ]);
   }
 }
 

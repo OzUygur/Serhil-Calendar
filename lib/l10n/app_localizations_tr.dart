@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Kalindar';
+  String get appTitle => 'Serhil Calendar';
 
   @override
   String get appTagline => 'Akıllı takvim, hedefler ve görevler';
@@ -942,7 +942,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get about => 'Hakkında';
 
   @override
-  String get welcome => 'Kalindar’a hoş geldiniz';
+  String get welcome => 'Serhil Calendar’a hoş geldiniz';
 
   @override
   String get welcomeBody =>
@@ -1050,6 +1050,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get anotherVerse => 'Başka bir tane göster';
 
   @override
+  String get dailyInsight => 'Günün bilgisi';
+
+  @override
+  String get insightVerse => 'Ayet ve dua';
+
+  @override
+  String get insightMath => 'Matematik';
+
+  @override
+  String get insightScience => 'Fen';
+
+  @override
   String priorityHint(Object n) {
     return '$n. en önemli iş…';
   }
@@ -1101,10 +1113,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her gün atılan küçük adımlar büyük değişimlere yol açar';
 
   @override
-  String get showDailyVerse => 'Günlük ayet ve dua';
+  String get showDailyVerse => 'Günün bilgisi kartı';
 
   @override
-  String get showDailyVerseBody => 'Planlayıcıda bir ayet veya dua göster';
+  String get showDailyVerseBody =>
+      'Her gün bir ayet veya dua, bir matematik formülü ve bir fen bilgisi';
 
   @override
   String get openPlanner => 'Planlayıcıyı aç';
@@ -1134,7 +1147,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get backupInvalid => 'Bu dosya bir Kalindar yedeği değil';
+  String get backupInvalid => 'Bu dosya bir Serhil Calendar yedeği değil';
 
   @override
   String get account => 'Hesap ve eşitleme';

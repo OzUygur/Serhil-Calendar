@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:kalindar/app.dart';
+import 'package:kalindar/features/splash/app_splash.dart';
 import 'package:kalindar/data/models/app_settings.dart';
 import 'package:kalindar/data/repositories/demo_seeder.dart';
 import 'package:kalindar/data/repositories/providers.dart';
@@ -65,13 +66,14 @@ MemoryJsonStore seededStore({required UserRole role, required String lang, Theme
   return store;
 }
 
-Widget testApp(JsonStore store, {FakeNotifications? notifications}) => ProviderScope(
+Widget testApp(JsonStore store, {FakeNotifications? notifications, bool splash = false}) => ProviderScope(
       overrides: [
         jsonStoreProvider.overrideWithValue(store),
         clockProvider.overrideWithValue(() => testNow),
         notificationServiceProvider.overrideWithValue(notifications ?? FakeNotifications()),
         weatherServiceProvider.overrideWithValue(FakeWeather()),
         selectedDateProvider.overrideWithBuild((ref, notifier) => DateTime(testNow.year, testNow.month, testNow.day)),
+        if (!splash) splashEnabledProvider.overrideWithValue(false),
       ],
       child: const KalindarApp(),
     );
@@ -97,4 +99,5 @@ Future<void> loadFonts() async {
   await load('Roboto', ['$material/Roboto-Regular.ttf', '$material/Roboto-Medium.ttf', '$material/Roboto-Bold.ttf', '$material/Roboto-Black.ttf', '$material/Roboto-Light.ttf']);
   await load('MaterialIcons', ['$material/MaterialIcons-Regular.otf']);
   await load('NotoNaskhArabic', ['assets/fonts/NotoNaskhArabic.ttf']);
+  await load('UKIJTuz', ['assets/fonts/UKIJTuz.ttf']);
 }

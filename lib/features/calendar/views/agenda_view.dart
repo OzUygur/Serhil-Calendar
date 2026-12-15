@@ -176,15 +176,10 @@ class AgendaView extends ConsumerWidget {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
-            child: Row(children: [
+            child: Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text(isToday ? '${l.today} · ${dt.weekdayDayMonth(d)}' : dt.weekdayDayMonth(d),
                   style: TextStyle(fontWeight: FontWeight.w700, color: d.weekday >= 6 ? Brand.weekend : null)),
-              const SizedBox(width: 8),
-              for (final h in holidays[d] ?? const [])
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 4),
-                  child: Pill(label: l.holidayLabel(h.id), color: Brand.weekend),
-                ),
+              for (final h in holidays[d] ?? const []) Pill(label: l.holidayLabel(h.id), color: Brand.weekend),
             ]),
           ),
           for (final o in days[d]!) EventListTile(occurrence: o),

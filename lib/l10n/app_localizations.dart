@@ -100,7 +100,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kalindar'**
+  /// **'Serhil Calendar'**
   String get appTitle;
 
   /// No description provided for @appTagline.
@@ -1840,7 +1840,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Kalindar'**
+  /// **'Welcome to Serhil Calendar'**
   String get welcome;
 
   /// No description provided for @welcomeBody.
@@ -2035,6 +2035,30 @@ abstract class AppLocalizations {
   /// **'Show another'**
   String get anotherVerse;
 
+  /// No description provided for @dailyInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily wisdom & knowledge'**
+  String get dailyInsight;
+
+  /// No description provided for @insightVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse & dua'**
+  String get insightVerse;
+
+  /// No description provided for @insightMath.
+  ///
+  /// In en, this message translates to:
+  /// **'Math'**
+  String get insightMath;
+
+  /// No description provided for @insightScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get insightScience;
+
   /// No description provided for @priorityHint.
   ///
   /// In en, this message translates to:
@@ -2128,13 +2152,13 @@ abstract class AppLocalizations {
   /// No description provided for @showDailyVerse.
   ///
   /// In en, this message translates to:
-  /// **'Daily verse & dua'**
+  /// **'Daily knowledge card'**
   String get showDailyVerse;
 
   /// No description provided for @showDailyVerseBody.
   ///
   /// In en, this message translates to:
-  /// **'Show a Qur\'an verse or dua on the planner'**
+  /// **'A verse or dua, a math formula and a science fact every day'**
   String get showDailyVerseBody;
 
   /// No description provided for @openPlanner.
@@ -2182,7 +2206,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupInvalid.
   ///
   /// In en, this message translates to:
-  /// **'This file is not a Kalindar backup'**
+  /// **'This file is not a Serhil Calendar backup'**
   String get backupInvalid;
 
   /// No description provided for @account.
