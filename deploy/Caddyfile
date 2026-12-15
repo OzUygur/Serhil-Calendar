@@ -1,0 +1,32 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "geolocation=(self), microphone=(self), camera=()"
+		-Server
+	}
+
+	# Sync / account API
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	# Flutter web app (single-page app)
+	handle {
+		root * /srv
+		# Built with --web-content-hash: hashed files never change, the rest revalidate (ETag).
+		@hashed path /assets/* /main.dart.*.js
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@other not path /assets/* /main.dart.*.js
+		header @other Cache-Control "no-cache"
+		try_files {path} {path}.html /index.html
+		file_server
+	}
+}

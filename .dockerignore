@@ -1,0 +1,11 @@
+**/.dart_tool
+**/build
+**/.idea
+**/*.iml
+android
+ios
+test
+server/test
+deploy/data
+deploy/.env
+.git

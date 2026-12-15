@@ -1,0 +1,7 @@
+# Copy to android/key.properties (git-ignored). Create the keystore once with:
+#   keytool -genkey -v -keystore ~/kalindar-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+# KEEP THE .jks FILE AND PASSWORDS SAFE — you need them for every update.
+storeFile=/home/you/kalindar-upload.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME

@@ -1,0 +1,24 @@
+# Builds the Flutter web app and serves it with Caddy (automatic HTTPS).
+FROM ubuntu:24.04 AS web
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git curl unzip xz-utils zip ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+ARG FLUTTER_VERSION=3.50.3
+RUN git clone --depth 1 --branch ${FLUTTER_VERSION} https://github.com/flutter/flutter.git /flutter
+ENV PATH=/flutter/bin:$PATH
+RUN flutter config --no-analytics --no-cli-animations >/dev/null && flutter precache --web
+WORKDIR /app
+COPY pubspec.yaml pubspec.lock analysis_options.yaml ./
+RUN flutter pub get
+COPY lib lib
+COPY assets assets
+COPY web web
+COPY l10n.yaml ./
+# Everything (CanvasKit included) is served from your own server - no Google CDN.
+# Empty = the API is on the same domain as the web app (recommended).
+ARG KALINDAR_API=
+RUN flutter build web --release --no-wasm-dry-run --no-web-resources-cdn --web-content-hash --dart-define=KALINDAR_API=${KALINDAR_API}
+
+FROM caddy:2-alpine
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY --from=web /app/build/web /srv

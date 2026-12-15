@@ -1,0 +1,18 @@
+# Kalindar sync server: Dart (shelf) + SQLite, compiled to a native binary.
+FROM dart:3.14 AS build
+WORKDIR /app
+COPY server/pubspec.yaml server/pubspec.lock ./
+RUN dart pub get
+COPY server/ ./
+RUN dart pub get --offline && dart compile exe bin/server.dart -o /app/kalindar-server
+
+FROM ubuntu:24.04
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libsqlite3-0 sqlite3 ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --system --uid 10001 --home-dir /data --no-create-home kalindar
+COPY --from=build /app/kalindar-server /usr/local/bin/kalindar-server
+USER 10001
+ENV DB_PATH=/data/kalindar.db PORT=8080
+EXPOSE 8080
+CMD ["kalindar-server"]

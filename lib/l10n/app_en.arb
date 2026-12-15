@@ -1,0 +1,579 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kalindar",
+  "appTagline": "Smart calendar, goals & tasks",
+  "navToday": "Today",
+  "navCalendar": "Calendar",
+  "navTasks": "Tasks",
+  "navGoals": "Goals",
+  "navInsights": "Insights",
+  "menu": "Menu",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "done": "Done",
+  "close": "Close",
+  "undo": "Undo",
+  "apply": "Apply",
+  "previous": "Previous",
+  "next": "Next",
+  "untitled": "Untitled",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "allDay": "All day",
+  "noEvents": "Nothing scheduled",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "hoursShort": "{hours} h",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "daysLeft": "{count} days left",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "overdue": "Overdue",
+  "dragHint": "Long-press and drag to reschedule",
+  "movedTo": "Moved to {time}",
+  "@movedTo": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "quickAdd": "Quick add",
+  "quickAddHint": "e.g. Doctor tomorrow at 3 PM",
+  "voiceListening": "Listening…",
+  "voiceUnavailable": "Voice input is not available on this device",
+  "voiceTip": "Tap the mic and speak",
+  "parsedWhen": "When",
+  "parsedNoDate": "No date — will be added as a task",
+  "createEvent": "Add to calendar",
+  "createTask": "Add as task",
+  "eventAdded": "Added “{title}”",
+  "@eventAdded": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "viewDay": "Day",
+  "viewWeek": "Week",
+  "viewTimetable": "Timetable",
+  "viewMonth": "Month",
+  "viewAgenda": "Agenda",
+  "viewYear": "Year",
+  "period": "Period {number}",
+  "@period": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "addClass": "Add class",
+  "weekNumber": "Week {number}",
+  "@weekNumber": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "newEvent": "New event",
+  "editEvent": "Edit event",
+  "title": "Title",
+  "notes": "Notes",
+  "starts": "Starts",
+  "ends": "Ends",
+  "category": "Category",
+  "eventType": "Type",
+  "repeat": "Repeat",
+  "reminders": "Reminders",
+  "alarmSound": "Alarm sound",
+  "persistentAlarm": "Persistent alarm",
+  "persistentAlarmHint": "Keeps ringing until you dismiss or snooze it",
+  "location": "Location",
+  "useCurrentLocation": "Use my current location",
+  "travelBy": "Travel by",
+  "calendar": "Calendar",
+  "personalCalendar": "Personal",
+  "catWork": "Work",
+  "catStudy": "Study",
+  "catFamily": "Family",
+  "catHealth": "Health",
+  "catRest": "Rest",
+  "catPersonal": "Personal",
+  "kindGeneral": "Event",
+  "kindMeeting": "Meeting",
+  "kindMedication": "Medication",
+  "kindBirthday": "Birthday",
+  "kindBill": "Bill / payment",
+  "kindClass": "Class",
+  "kindExam": "Exam",
+  "kindPrayer": "Prayer",
+  "repeatNone": "Does not repeat",
+  "repeatDaily": "Every day",
+  "repeatWeekdays": "Every weekday (Mon–Fri)",
+  "repeatWeekly": "Every week",
+  "repeatMonthly": "Every month",
+  "repeatYearly": "Every year",
+  "minutesBefore": "{minutes} min before",
+  "@minutesBefore": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "atStart": "At start",
+  "hourBefore": "1 hour before",
+  "dayBefore": "1 day before",
+  "soundSystem": "System default",
+  "soundChime": "Chime",
+  "soundBell": "Bell",
+  "soundAlarm": "Alarm",
+  "soundAdhan": "Adhan",
+  "travelDriving": "Car",
+  "travelTransit": "Transit",
+  "travelWalking": "Walking",
+  "travelCycling": "Bike",
+  "conflictTitle": "Schedule conflict",
+  "conflictBody": "This overlaps with: {titles}",
+  "@conflictBody": {
+    "placeholders": {
+      "titles": {}
+    }
+  },
+  "saveAnyway": "Save anyway",
+  "findFreeSlot": "Find a free slot",
+  "noFreeSlot": "No free slot found this week",
+  "editRecurringTitle": "Change recurring event",
+  "thisEventOnly": "This event only",
+  "allEvents": "All events in the series",
+  "readOnlyCalendar": "You can only view this calendar",
+  "newTask": "New task",
+  "editTask": "Edit task",
+  "dueDate": "Due date",
+  "noDueDate": "No due date",
+  "estimate": "Estimated time",
+  "priority": "Priority",
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High",
+  "priorityCritical": "Critical",
+  "important": "Important",
+  "urgent": "Urgent",
+  "assignee": "Assigned to",
+  "goal": "Goal",
+  "noGoal": "No goal",
+  "noTasks": "No tasks — enjoy the calm",
+  "listTab": "List",
+  "matrixTab": "Matrix",
+  "completedTab": "Done",
+  "swipeComplete": "Complete",
+  "swipeTomorrow": "Tomorrow",
+  "taskCompleted": "Task completed",
+  "taskMovedTomorrow": "Moved to tomorrow",
+  "autoSchedule": "Auto-schedule",
+  "autoScheduleTitle": "Suggested plan",
+  "autoScheduleBody": "Pending tasks placed into your free time by priority and deadline.",
+  "autoScheduleEmpty": "Nothing to schedule right now",
+  "unplacedTasks": "{count} task(s) did not fit before their deadline",
+  "@unplacedTasks": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "planApplied": "Plan added to your timeline",
+  "unschedule": "Remove from timeline",
+  "qDoNow": "Do now",
+  "qDoNowSub": "Urgent & important",
+  "qSchedule": "Schedule",
+  "qScheduleSub": "Important, not urgent",
+  "qDelegate": "Delegate",
+  "qDelegateSub": "Urgent, not important",
+  "qEliminate": "Eliminate",
+  "qEliminateSub": "Neither",
+  "focusTimer": "Focus timer",
+  "focusSession": "Focus",
+  "shortBreak": "Break",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "sessionsToday": "{count} focus sessions today",
+  "@sessionsToday": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "focusDone": "Focus session complete — take a break!",
+  "focusOn": "Working on: {title}",
+  "@focusOn": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "newGoal": "New goal",
+  "goalTitle": "What do you want to achieve?",
+  "description": "Description",
+  "targetDate": "Target date",
+  "milestones": "Milestones",
+  "addMilestone": "Add milestone",
+  "milestoneTitle": "Milestone",
+  "progressPercent": "{percent}% complete",
+  "@progressPercent": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "noGoals": "Set your first goal and break it into steps",
+  "scheduleNextStep": "Schedule next step",
+  "nextStepScheduled": "Next step scheduled for {time}",
+  "@nextStepScheduled": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "linkedTasks": "Linked tasks",
+  "yearGoalsHeading": "Goals I want to reach this year",
+  "yearPlanner": "Year planner",
+  "projects": "Projects & goals",
+  "habits": "Habits",
+  "newHabit": "New habit",
+  "habitName": "Habit name",
+  "dailyTarget": "Times per day",
+  "streakDays": "{count}-day streak",
+  "@streakDays": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "habitsToday": "Today’s habits",
+  "insightsTitle": "Time analytics",
+  "plannedVsCompleted": "Planned vs completed tasks · last 7 days",
+  "planned": "Planned",
+  "completed": "Completed",
+  "timeByCategory": "Time by category · this week",
+  "goalProgress": "Goal progress",
+  "habitCompletion": "Habit completion · last 7 days",
+  "completionRate": "Completion rate",
+  "scheduledHours": "Scheduled",
+  "focusSessionsStat": "Focus sessions",
+  "showTable": "Show as table",
+  "showChart": "Show as chart",
+  "day": "Day",
+  "hours": "Hours",
+  "leaveBy": "Leave by {time}",
+  "@leaveBy": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "travelMinutes": "{minutes} min travel",
+  "@travelMinutes": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "weatherDelay": "+{minutes} min for weather",
+  "@weatherDelay": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "timeToLeave": "Time to leave",
+  "timeToLeaveBody": "Leave now for {title} — about {minutes} min on the way.",
+  "@timeToLeaveBody": {
+    "placeholders": {
+      "title": {},
+      "minutes": {}
+    }
+  },
+  "wxClear": "Clear",
+  "wxCloudy": "Cloudy",
+  "wxFog": "Fog",
+  "wxDrizzle": "Drizzle",
+  "wxRain": "Rain",
+  "wxSnow": "Snow",
+  "wxStorm": "Storm",
+  "prayerTimes": "Prayer times",
+  "fajr": "Fajr",
+  "sunrise": "Sunrise",
+  "dhuhr": "Dhuhr",
+  "asr": "Asr",
+  "maghrib": "Maghrib",
+  "isha": "Isha",
+  "nextPrayer": "Next: {name} at {time}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {},
+      "time": {}
+    }
+  },
+  "calculationMethod": "Calculation method",
+  "asrHanafi": "Hanafi Asr",
+  "adhanReminders": "Adhan reminders",
+  "qibla": "Qibla {degrees}° from north",
+  "@qibla": {
+    "placeholders": {
+      "degrees": {}
+    }
+  },
+  "hijriCalendar": "Hijri calendar",
+  "showHijri": "Show Hijri dates",
+  "holidays": "Holidays",
+  "holNewYear": "New Year",
+  "holWomensDay": "International Women’s Day",
+  "holNowruz": "Nowruz",
+  "holLabourDay": "Labour Day",
+  "holTrSovereignty": "National Sovereignty and Children’s Day",
+  "holTrYouth": "Youth and Sports Day",
+  "holTrDemocracy": "Democracy and National Unity Day",
+  "holTrVictory": "Victory Day",
+  "holTrRepublic": "Republic Day",
+  "holIslamicNewYear": "Islamic New Year",
+  "holAshura": "Ashura",
+  "holMawlid": "Mawlid",
+  "holRamadanStart": "Ramadan begins",
+  "holLaylatAlQadr": "Laylat al-Qadr",
+  "holEidAlFitr": "Eid al-Fitr",
+  "holArafah": "Day of Arafah",
+  "holEidAlAdha": "Eid al-Adha",
+  "sharedCalendars": "Shared calendars",
+  "newSharedCalendar": "New shared calendar",
+  "calFamily": "Family",
+  "calClassroom": "Classroom",
+  "calDepartment": "Department",
+  "members": "Members",
+  "roleOwner": "Owner",
+  "roleEditor": "Can edit",
+  "roleViewer": "View only",
+  "invite": "Invite",
+  "inviteHint": "Name or email",
+  "syncNow": "Sync now",
+  "lastSynced": "Last synced {time}",
+  "@lastSynced": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "neverSynced": "Not synced yet",
+  "syncUpdates": "{count} update(s) from shared calendars",
+  "@syncUpdates": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "syncUpToDate": "Everything is up to date",
+  "cloudNotConfigured": "Demo sync (on-device). Connect Supabase or Firebase to share across devices.",
+  "integrations": "Integrations",
+  "deviceCalendar": "Device calendars",
+  "deviceCalendarDesc": "Two-way sync with Google, iCloud and Outlook calendars on this phone",
+  "importEvents": "Import events",
+  "exportEvents": "Export events",
+  "importBirthdays": "Import birthdays from contacts",
+  "birthdayOf": "{name}’s birthday",
+  "@birthdayOf": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "shareIcs": "Share as .ics file",
+  "emailAgenda": "Email today’s agenda",
+  "importedCount": "Imported {count} item(s)",
+  "@importedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "exportedCount": "Exported {count} event(s)",
+  "@exportedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "permissionDenied": "Permission was not granted",
+  "settings": "Settings",
+  "language": "Language",
+  "systemLanguage": "Device language",
+  "theme": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "OLED dark",
+  "myRole": "My workspace",
+  "roleManager": "Manager",
+  "roleEmployee": "Employee",
+  "roleTeacher": "Teacher",
+  "roleStudent": "Student",
+  "roleManagerDesc": "Milestones, delegation, team calendars, conflicts",
+  "roleEmployeeDesc": "Priorities, focus timer, deadlines, commute",
+  "roleTeacherDesc": "Timetable, lesson prep, exams & grading, parents",
+  "roleStudentDesc": "Courses, assignment countdowns, study streaks",
+  "homeLocation": "Home location",
+  "workHours": "Planning hours",
+  "notifications": "Notifications",
+  "enableNotifications": "Enable reminders & alarms",
+  "testNotification": "Send a test reminder",
+  "snooze": "Snooze 10 min",
+  "dismiss": "Dismiss",
+  "resetDemo": "Reload sample data",
+  "about": "About",
+  "welcome": "Welcome to Kalindar",
+  "welcomeBody": "Plan your goals, organise your time and get things done — in Uyghur, English or Turkish.",
+  "chooseLanguage": "Choose your language",
+  "chooseRole": "Who are you planning for?",
+  "getStarted": "Get started",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "nextUp": "Next up",
+  "todayAgenda": "Today’s agenda",
+  "teamMilestones": "Project milestones",
+  "delegated": "Delegated tasks",
+  "conflictsToday": "{count} schedule conflict(s) today",
+  "@conflictsToday": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "resolve": "Resolve",
+  "conflictResolved": "Moved “{title}” to {time}",
+  "@conflictResolved": {
+    "placeholders": {
+      "title": {},
+      "time": {}
+    }
+  },
+  "teamLoad": "Team workload",
+  "topPriorities": "Most important today",
+  "startFocus": "Start focus",
+  "classesToday": "Classes today",
+  "noClassesToday": "No classes today",
+  "lessonPrep": "Lesson prep",
+  "examsGrading": "Exams & grading",
+  "classAnnouncements": "Class & parent calendar",
+  "countdowns": "Deadlines & exams",
+  "studyStreak": "Study streak",
+  "inDays": "in {count} d",
+  "@inDays": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commute": "Commute",
+  "dailyPlanner": "Daily planner",
+  "todaysProgress": "Today's progress",
+  "dayProgress": "Progress",
+  "progressDoneOf": "{done} of {total} done",
+  "@progressDoneOf": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "dailyVerse": "Verse & dua of the day",
+  "anotherVerse": "Show another",
+  "priorityHint": "{n}. most important thing…",
+  "@priorityHint": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "addLine": "Add line",
+  "removeLine": "Remove line",
+  "gratitude": "Gratitude",
+  "gratitudeHint": "Something I am grateful for today…",
+  "dontForget": "Don't forget",
+  "notesHint": "Reminders and free notes…",
+  "learningSummary": "What I learned today",
+  "learningHint": "Key points, new words, a short summary…",
+  "water": "Water",
+  "glasses": "{count} / {target} glasses",
+  "@glasses": {
+    "placeholders": {
+      "count": {},
+      "target": {}
+    }
+  },
+  "waterHint": "Tap the bottle to add a glass, long-press to remove one",
+  "waterGoalReached": "Water goal reached!",
+  "allPrioritiesDone": "All priorities done — well done!",
+  "dailyMotto": "Small daily steps lead to big changes",
+  "showDailyVerse": "Daily verse & dua",
+  "showDailyVerseBody": "Show a Qur'an verse or dua on the planner",
+  "openPlanner": "Open planner",
+  "focusMinutesPreset": "{minutes} min",
+  "@focusMinutesPreset": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "focusCelebrate": "{minutes}-minute focus complete!",
+  "@focusCelebrate": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "backup": "Backup",
+  "exportBackup": "Export backup (JSON)",
+  "importBackup": "Import backup",
+  "backupImported": "{count} items restored",
+  "@backupImported": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "backupInvalid": "This file is not a Kalindar backup",
+  "account": "Account & sync",
+  "accountIntro": "Sign in to sync your phone, tablet and the web, and to share calendars. Without an account everything stays on this device.",
+  "signIn": "Sign in",
+  "createAccount": "Create account",
+  "email": "E-mail",
+  "password": "Password",
+  "yourName": "Your name",
+  "serverAddress": "Server address",
+  "signOut": "Sign out",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "deleteAccount": "Delete account",
+  "deleteAccountBody": "This permanently deletes your account and its synced data on the server. Data on this device is kept.",
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "passwordRule": "At least 8 characters",
+  "passwordChanged": "Password changed",
+  "accountDeleted": "Account deleted",
+  "errInvalidCredentials": "Wrong e-mail or password",
+  "errEmailTaken": "An account with this e-mail already exists",
+  "errWeakPassword": "Password must be at least 8 characters",
+  "errInvalidEmail": "Please enter a valid e-mail",
+  "errRegistrationClosed": "New sign-ups are closed on this server",
+  "errTooMany": "Too many attempts — try again in a minute",
+  "errNetwork": "Cannot reach the server. Check the address and your connection.",
+  "existingDataTitle": "This account already has data",
+  "existingDataBody": "What should happen to the data on this device?",
+  "useAccountData": "Use account data (replace this device)",
+  "mergeData": "Merge both",
+  "syncOffline": "Offline — changes will sync later",
+  "sessionExpired": "Session expired — please sign in again",
+  "signInToShare": "Sign in to share calendars and sync your devices",
+  "privacyNote": "Your data is stored on your own server and is never sold or shared.",
+  "inviteByEmailHint": "Members see this calendar after signing in with this e-mail",
+  "startWithSamples": "Start with sample data",
+  "startWithSamplesBody": "A ready-made week to explore. You can clear it later in Settings.",
+  "clearAllData": "Delete all my data",
+  "clearAllDataBody": "Deletes every event, task, goal, habit and journal entry on this device and, if you are signed in, on your other devices too."
+}

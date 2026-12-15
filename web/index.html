@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ug">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kalindar — akıllı takvim, hedef ve görev planlayıcı · ئەقىللىق كالىندار، نىشان ۋە ۋەزىپە پىلانلىغۇچ">
+  <meta name="theme-color" content="#39518F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kalindar">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Kalindar</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #F1F7FF; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; gap: 18px; font-family: system-ui, sans-serif; color: #39518F; }
+    #splash img { width: 112px; height: 112px; animation: pulse 1.4s ease-in-out infinite; }
+    #splash .bar { width: 140px; height: 6px; border-radius: 3px; background: #DCEBFB; overflow: hidden; }
+    #splash .bar::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 3px;
+              background: linear-gradient(90deg, #60A4CE, #8CD11C); animation: slide 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-color-scheme: dark) { html, body { background: #000; } #splash { color: #A9D4FF; } }
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="icons/Icon-512.png" alt=""><div class="bar"></div></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash'); if (s) s.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

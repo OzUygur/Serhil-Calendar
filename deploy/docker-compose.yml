@@ -1,0 +1,46 @@
+# Kalindar production stack:  docker compose up -d --build
+#   web  — Caddy: HTTPS certificates (Let's Encrypt), Flutter web app, /api proxy
+#   api  — Dart sync server with SQLite in ./data
+name: kalindar
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    restart: unless-stopped
+    user: "10001:10001"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deploy/.env}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      DB_PATH: /data/kalindar.db
+      PORT: "8080"
+    volumes:
+      - ./data:/data
+    expose:
+      - "8080"
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
