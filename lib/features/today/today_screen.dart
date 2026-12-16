@@ -17,6 +17,7 @@ import '../events/event_actions.dart';
 import '../events/event_insight.dart';
 import '../focus/focus_screen.dart';
 import '../goals/goal_actions.dart';
+import '../install/install_sheet.dart';
 import '../habits/habit_widgets.dart';
 import '../planner/planner_screen.dart';
 import '../planner/planner_widgets.dart';
@@ -44,6 +45,7 @@ class TodayScreen extends ConsumerWidget {
         leading: const ShellMenuButton(),
         title: Text(greeting, style: const TextStyle(fontWeight: FontWeight.w800)),
         actions: [
+          const InstallAppButton(),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: ActionChip(

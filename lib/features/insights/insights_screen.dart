@@ -77,7 +77,8 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: const ShellMenuButton(),
+        // Opened from the drawer: back arrow; as a root screen: the menu.
+        leading: ModalRoute.of(context)?.canPop == true ? null : const ShellMenuButton(),
         title: Text(l.insightsTitle, style: const TextStyle(fontWeight: FontWeight.w800)),
         actions: [
           IconButton(

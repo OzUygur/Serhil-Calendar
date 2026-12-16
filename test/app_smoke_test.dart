@@ -51,7 +51,7 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('daily card switches between verse, math and science', (tester) async {
+  testWidgets('daily card switches between verse, math, science and English', (tester) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -64,6 +64,10 @@ void main() {
     expect(find.textContaining('='), findsWidgets);
     await tester.tap(find.text(l.insightScience));
     await settle(tester);
+    await tester.tap(find.text(l.insightEnglish));
+    await settle(tester);
+    expect(find.text(l.wordSynonyms), findsOneWidget);
+    expect(find.text(l.wordAntonyms), findsOneWidget);
     await tester.tap(find.text(l.anotherVerse));
     await settle(tester);
     expect(tester.takeException(), isNull);
@@ -82,7 +86,7 @@ void main() {
       await settle(tester);
       expect(tester.takeException(), isNull, reason: '$v');
     }
-    for (var i = 2; i < 5; i++) {
+    for (var i = 2; i < 4; i++) {
       container.read(navIndexProvider.notifier).set(i);
       await settle(tester);
       expect(tester.takeException(), isNull, reason: 'tab $i');
@@ -105,5 +109,25 @@ void main() {
     await settle(tester);
     final task = container.read(tasksProvider).firstWhere((t) => t.title == title);
     expect(task.done, isTrue);
+  });
+
+  testWidgets('the add button sits in the middle of the bottom bar and opens quick add', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(testApp(seededStore(role: UserRole.employee, lang: 'en')));
+    await settle(tester);
+    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(bar.destinations, hasLength(5));
+    final l = AppLocalizations.of(tester.element(find.byType(NavigationBar)));
+    final add = find.descendant(of: find.byType(NavigationBar), matching: find.text(l.add));
+    final barBox = tester.getRect(find.byType(NavigationBar));
+    expect((tester.getCenter(add).dx - barBox.center.dx).abs(), lessThan(2));
+    await tester.tap(add);
+    await settle(tester);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    // The tab did not change.
+    final container = ProviderScope.containerOf(tester.element(find.byType(NavigationBar)));
+    expect(container.read(navIndexProvider), 0);
   });
 }

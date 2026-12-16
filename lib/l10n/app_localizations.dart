@@ -2059,6 +2059,114 @@ abstract class AppLocalizations {
   /// **'Science'**
   String get insightScience;
 
+  /// No description provided for @insightEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get insightEnglish;
+
+  /// No description provided for @wordSynonyms.
+  ///
+  /// In en, this message translates to:
+  /// **'Synonyms'**
+  String get wordSynonyms;
+
+  /// No description provided for @wordAntonyms.
+  ///
+  /// In en, this message translates to:
+  /// **'Antonyms'**
+  String get wordAntonyms;
+
+  /// No description provided for @wordExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get wordExample;
+
+  /// No description provided for @posNoun.
+  ///
+  /// In en, this message translates to:
+  /// **'noun'**
+  String get posNoun;
+
+  /// No description provided for @posVerb.
+  ///
+  /// In en, this message translates to:
+  /// **'verb'**
+  String get posVerb;
+
+  /// No description provided for @posAdj.
+  ///
+  /// In en, this message translates to:
+  /// **'adjective'**
+  String get posAdj;
+
+  /// No description provided for @posAdv.
+  ///
+  /// In en, this message translates to:
+  /// **'adverb'**
+  String get posAdv;
+
+  /// No description provided for @installApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the app'**
+  String get installApp;
+
+  /// No description provided for @installAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Serhil Calendar to your home screen or desktop. It opens in its own window, like a normal app.'**
+  String get installAppBody;
+
+  /// No description provided for @installNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get installNow;
+
+  /// No description provided for @installDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is installed. You can open it from your home screen.'**
+  String get installDone;
+
+  /// No description provided for @installIosStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'In Safari, tap the Share button (the square with an arrow).'**
+  String get installIosStep1;
+
+  /// No description provided for @installIosStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “Add to Home Screen”.'**
+  String get installIosStep2;
+
+  /// No description provided for @installIosStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Add”. The Serhil Calendar icon appears on your home screen.'**
+  String get installIosStep3;
+
+  /// No description provided for @installManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your browser menu (⋮ or ⋯) and choose “Install app” or “Add to Home screen”.'**
+  String get installManual;
+
+  /// No description provided for @downloadApk.
+  ///
+  /// In en, this message translates to:
+  /// **'Download for Android (APK)'**
+  String get downloadApk;
+
+  /// No description provided for @downloadApkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After downloading, open the file. If Android asks, allow installing apps from this source.'**
+  String get downloadApkHint;
+
   /// No description provided for @priorityHint.
   ///
   /// In en, this message translates to:
@@ -2158,7 +2266,7 @@ abstract class AppLocalizations {
   /// No description provided for @showDailyVerseBody.
   ///
   /// In en, this message translates to:
-  /// **'A verse or dua, a math formula and a science fact every day'**
+  /// **'Every day a verse or dua, a math formula, a science fact and an English word'**
   String get showDailyVerseBody;
 
   /// No description provided for @openPlanner.

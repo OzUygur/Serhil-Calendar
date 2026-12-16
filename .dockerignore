@@ -9,3 +9,5 @@ server/test
 deploy/data
 deploy/.env
 .git
+deploy/downloads
+deploy/android-signing

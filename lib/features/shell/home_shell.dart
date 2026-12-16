@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../install/install_sheet.dart';
 import '../../core/l10n/labels.dart';
 import '../../core/utils/haptics.dart';
 import '../../data/repositories/providers.dart';
@@ -34,49 +36,68 @@ class ShellMenuButton extends StatelessWidget {
       );
 }
 
-/// Bottom navigation + thumb-friendly FAB (tap: quick add, long-press: voice).
+/// Bottom navigation with the add button in the middle
+/// (tap: quick add, long-press: voice).
 class HomeShell extends ConsumerWidget {
   const HomeShell({super.key});
 
-  static const _screens = [TodayScreen(), CalendarScreen(), TasksScreen(), GoalsScreen(), InsightsScreen()];
+  static const _screens = [TodayScreen(), CalendarScreen(), TasksScreen(), GoalsScreen()];
+
+  /// Slot of the add button in the bar; tabs after it shift by one.
+  static const _addSlot = 2;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final index = ref.watch(navIndexProvider);
+    final index = ref.watch(navIndexProvider).clamp(0, _screens.length - 1);
+    void quickAdd({bool voice = false}) {
+      voice ? Haptics.heavy() : Haptics.tap();
+      showQuickAdd(context, startWithVoice: voice);
+    }
+
     return Scaffold(
       key: shellScaffoldKey,
       drawer: const _AppDrawer(),
       body: IndexedStack(index: index, children: _screens),
-      floatingActionButton: GestureDetector(
-        onLongPress: () {
-          Haptics.heavy();
-          showQuickAdd(context, startWithVoice: true);
-        },
-        child: FloatingActionButton.large(
-          tooltip: l.quickAdd,
-          onPressed: () {
-            Haptics.tap();
-            showQuickAdd(context);
-          },
-          child: const Icon(Icons.add, size: 34),
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
+        selectedIndex: index < _addSlot ? index : index + 1,
         onDestinationSelected: (i) {
+          if (i == _addSlot) return quickAdd();
           Haptics.tap();
-          ref.read(navIndexProvider.notifier).set(i);
+          ref.read(navIndexProvider.notifier).set(i < _addSlot ? i : i - 1);
         },
         destinations: [
           NavigationDestination(icon: const Icon(Icons.wb_sunny_outlined), selectedIcon: const Icon(Icons.wb_sunny), label: l.navToday),
           NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month), label: l.navCalendar),
+          NavigationDestination(
+            icon: GestureDetector(onLongPress: () => quickAdd(voice: true), child: const _AddIcon()),
+            label: l.add,
+            tooltip: l.quickAdd,
+          ),
           NavigationDestination(icon: const Icon(Icons.task_alt_outlined), selectedIcon: const Icon(Icons.task_alt), label: l.navTasks),
           NavigationDestination(icon: const Icon(Icons.flag_outlined), selectedIcon: const Icon(Icons.flag), label: l.navGoals),
-          NavigationDestination(icon: const Icon(Icons.insights_outlined), selectedIcon: const Icon(Icons.insights), label: l.navInsights),
         ],
       ),
+    );
+  }
+}
+
+/// The navy "+" in the middle of the bottom bar: same height as the
+/// selected-tab indicator, the icon the same size as the others.
+class _AddIcon extends StatelessWidget {
+  const _AddIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      width: 52,
+      height: 32,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(colors: dark ? [Brand.aqua, Brand.sky] : [Brand.navy, Brand.aqua]),
+      ),
+      child: Icon(Icons.add_rounded, color: dark ? Colors.black : Colors.white),
     );
   }
 }
@@ -115,11 +136,18 @@ class _AppDrawer extends ConsumerWidget {
         _item(context, Icons.calendar_view_month_outlined, l.yearPlanner,
             () => push(Scaffold(appBar: AppBar(title: Text(l.yearPlanner)), body: const YearView()))),
         _item(context, Icons.groups_outlined, l.sharedCalendars, () => push(const SharedCalendarsScreen())),
+        _item(context, Icons.insights_outlined, l.navInsights, () => push(const InsightsScreen())),
         _item(context, Icons.hub_outlined, l.integrations, () => push(const IntegrationsScreen())),
         const Divider(indent: 28, endIndent: 28),
         _item(context, ref.watch(accountProvider) == null ? Icons.cloud_off_outlined : Icons.cloud_done_outlined, l.account,
             () => push(const AccountScreen())),
         _item(context, Icons.settings_outlined, l.settings, () => push(const SettingsScreen())),
+        if (canOfferInstall(ref))
+          _item(context, Icons.install_mobile_rounded, l.installApp, () {
+            final host = shellScaffoldKey.currentContext ?? context;
+            Navigator.pop(context);
+            showInstallSheet(host);
+          }),
       ],
     );
   }

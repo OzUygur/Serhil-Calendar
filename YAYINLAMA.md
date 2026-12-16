@@ -118,6 +118,24 @@ docker compose start api
 
 ---
 
+## 4b. "Uygulamayı yükle" düğmesi ve Android APK
+
+Web sürümünde Bugün ekranının üst köşesinde, menüde ve Ayarlar'da **Uygulamayı yükle** düğmesi vardır:
+
+- **Android (Chrome) ve bilgisayar (Chrome/Edge):** "Yükle"ye basınca tarayıcının kurulum penceresi açılır. Uygulama ana ekrana veya masaüstüne simgesiyle eklenir ve kendi penceresinde açılır.
+- **iPhone/iPad:** Safari bu düğmeyi desteklemediği için ekranda 3 adımlık tarif gösterilir (Paylaş → Ana Ekrana Ekle → Ekle).
+- **Android APK (isteğe bağlı):** Sunucuda APK oluşturursanız aynı pencerede **Android için indir (APK)** düğmesi de çıkar. APK yoksa bu düğme görünmez.
+
+APK'yı sunucuda oluşturmak için (ilk sefer 15-25 dakika sürer, Android SDK indirilir):
+
+```bash
+cd /opt/kalindar/deploy && bash build-apk.sh
+```
+
+APK `https://ALAN-ADINIZ/download/serhil-calendar.apk` adresinden yayınlanır. Uygulamayı her güncellediğinizde (`git pull` sonrası) bu komutu yeniden çalıştırın.
+
+**Önemli:** İlk çalıştırmada `deploy/android-signing/` klasöründe bir imza anahtarı oluşturulur. Bu klasörün yedeğini alın ve kimseyle paylaşmayın. Telefonlar bir güncellemeyi ancak aynı anahtarla imzalanmışsa kabul eder; anahtar kaybolursa kullanıcıların uygulamayı silip yeniden kurması gerekir.
+
 ## 5. Android: Google Play
 
 1. **Uygulama kimliği:** yayından önce `com.kalindar.kalindar` kimliğini size ait bir kimlikle değiştirin, örneğin `com.serxillar.kalindar`. Değiştirilecek yerler:

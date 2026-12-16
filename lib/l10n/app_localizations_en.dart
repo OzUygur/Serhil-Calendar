@@ -1060,6 +1060,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insightScience => 'Science';
 
   @override
+  String get insightEnglish => 'English';
+
+  @override
+  String get wordSynonyms => 'Synonyms';
+
+  @override
+  String get wordAntonyms => 'Antonyms';
+
+  @override
+  String get wordExample => 'Example';
+
+  @override
+  String get posNoun => 'noun';
+
+  @override
+  String get posVerb => 'verb';
+
+  @override
+  String get posAdj => 'adjective';
+
+  @override
+  String get posAdv => 'adverb';
+
+  @override
+  String get installApp => 'Install the app';
+
+  @override
+  String get installAppBody =>
+      'Add Serhil Calendar to your home screen or desktop. It opens in its own window, like a normal app.';
+
+  @override
+  String get installNow => 'Install';
+
+  @override
+  String get installDone =>
+      'The app is installed. You can open it from your home screen.';
+
+  @override
+  String get installIosStep1 =>
+      'In Safari, tap the Share button (the square with an arrow).';
+
+  @override
+  String get installIosStep2 => 'Choose “Add to Home Screen”.';
+
+  @override
+  String get installIosStep3 =>
+      'Tap “Add”. The Serhil Calendar icon appears on your home screen.';
+
+  @override
+  String get installManual =>
+      'Open your browser menu (⋮ or ⋯) and choose “Install app” or “Add to Home screen”.';
+
+  @override
+  String get downloadApk => 'Download for Android (APK)';
+
+  @override
+  String get downloadApkHint =>
+      'After downloading, open the file. If Android asks, allow installing apps from this source.';
+
+  @override
   String priorityHint(Object n) {
     return '$n. most important thing…';
   }
@@ -1114,7 +1174,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showDailyVerseBody =>
-      'A verse or dua, a math formula and a science fact every day';
+      'Every day a verse or dua, a math formula, a science fact and an English word';
 
   @override
   String get openPlanner => 'Open planner';

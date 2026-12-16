@@ -28,6 +28,7 @@ services:
     depends_on: [api]
     volumes:
       - ./Caddyfile.traefik:/etc/caddy/Caddyfile:ro
+      - ./downloads:/downloads:ro
     networks:
       - default
       - dokploy

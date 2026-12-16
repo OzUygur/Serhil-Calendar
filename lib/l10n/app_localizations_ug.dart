@@ -1059,6 +1059,65 @@ class AppLocalizationsUg extends AppLocalizations {
   String get insightScience => 'پەن';
 
   @override
+  String get insightEnglish => 'ئىنگلىزچە';
+
+  @override
+  String get wordSynonyms => 'مەنىداش سۆزلەر';
+
+  @override
+  String get wordAntonyms => 'قارشى مەنىلىك سۆزلەر';
+
+  @override
+  String get wordExample => 'مىسال جۈملە';
+
+  @override
+  String get posNoun => 'ئىسىم';
+
+  @override
+  String get posVerb => 'پېئىل';
+
+  @override
+  String get posAdj => 'سۈپەت';
+
+  @override
+  String get posAdv => 'رەۋىش';
+
+  @override
+  String get installApp => 'ئەپنى قاچىلاش';
+
+  @override
+  String get installAppBody =>
+      'سەرخىل كالىندارنى ئېكرانىڭىزغا ياكى ئۈستەلئۈستىگە قوشۇڭ. ئۇ ئادەتتىكى ئەپتەك ئۆز كۆزنىكىدە ئېچىلىدۇ.';
+
+  @override
+  String get installNow => 'قاچىلاش';
+
+  @override
+  String get installDone => 'ئەپ قاچىلاندى. ئۇنى ئېكرانىڭىزدىن ئاچالايسىز.';
+
+  @override
+  String get installIosStep1 =>
+      'Safari دا ھەمبەھىرلەش كۇنۇپكىسىنى (ئوقلۇق چاسا) بېسىڭ.';
+
+  @override
+  String get installIosStep2 => '«ئاساسىي ئېكرانغا قوشۇش» نى تاللاڭ.';
+
+  @override
+  String get installIosStep3 =>
+      '«قوشۇش» نى بېسىڭ. سەرخىل كالىندار بەلگىسى ئېكرانىڭىزدا كۆرۈنىدۇ.';
+
+  @override
+  String get installManual =>
+      'توركۆرگۈچ تىزىملىكىنى (⋮ ياكى ⋯) ئېچىپ، «ئەپنى قاچىلاش» ياكى «ئاساسىي ئېكرانغا قوشۇش» نى تاللاڭ.';
+
+  @override
+  String get downloadApk => 'ئاندروئىد ئۈچۈن چۈشۈرۈش (APK)';
+
+  @override
+  String get downloadApkHint =>
+      'چۈشۈرۈپ بولغاندىن كېيىن ھۆججەتنى ئېچىڭ. ئاندروئىد سورىسا، بۇ مەنبەدىن ئەپ قاچىلاشقا ئىجازەت بېرىڭ.';
+
+  @override
   String priorityHint(Object n) {
     return '$n- ئەڭ مۇھىم ئىشنى يېزىڭ...';
   }
@@ -1115,7 +1174,7 @@ class AppLocalizationsUg extends AppLocalizations {
 
   @override
   String get showDailyVerseBody =>
-      'ھەر كۈنى بىر ئايەت ياكى دۇئا، بىر ماتېماتىكا فورمۇلاسى ۋە بىر پەن بىلىمى';
+      'ھەر كۈنى بىر ئايەت ياكى دۇئا، بىر ماتېماتىكا فورمۇلاسى، بىر پەن بىلىمى ۋە بىر ئىنگلىزچە سۆز';
 
   @override
   String get openPlanner => 'پىلاننى ئېچىش';

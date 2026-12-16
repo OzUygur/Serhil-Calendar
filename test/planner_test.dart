@@ -7,6 +7,7 @@ import 'package:kalindar/data/repositories/providers.dart';
 import 'package:kalindar/data/store/json_store.dart';
 import 'package:kalindar/features/planner/daily_facts.dart';
 import 'package:kalindar/features/planner/daily_verses.dart';
+import 'package:kalindar/features/planner/daily_word.dart';
 import 'package:kalindar/services/backup_service.dart';
 
 import 'helpers.dart';
@@ -60,7 +61,8 @@ void main() {
 
   test('math formulas and science facts rotate and are fully translated', () {
     for (final list in [mathFacts, scienceFacts]) {
-      expect(list, hasLength(7));
+      expect(list.length, greaterThanOrEqualTo(30));
+      expect(list.map((f) => f.formula).toSet(), hasLength(list.length), reason: 'no duplicate formulas');
       expect(identical(factFor(list, DateTime(2027, 1, 1)), factFor(list, DateTime(2027, 1, 2))), isFalse);
       expect(identical(factFor(list, DateTime(2027, 1, 1), offset: 1), factFor(list, DateTime(2027, 1, 2))), isTrue);
       for (final f in list) {
@@ -70,6 +72,23 @@ void main() {
           expect(f.meaning[lang], isNotEmpty, reason: '${f.formula} meaning $lang');
         }
       }
+    }
+  });
+
+  test('English word of the day rotates and is complete', () {
+    expect(dailyWords.length, greaterThanOrEqualTo(30));
+    expect(dailyWords.map((w) => w.word).toSet(), hasLength(dailyWords.length), reason: 'no duplicate words');
+    expect(identical(wordFor(DateTime(2027, 1, 1)), wordFor(DateTime(2027, 1, 2))), isFalse);
+    for (final w in dailyWords) {
+      expect(w.synonyms, isNotEmpty, reason: w.word);
+      expect(w.antonyms, isNotEmpty, reason: w.word);
+      expect(w.example.toLowerCase(), contains(w.word.substring(0, 3).toLowerCase()), reason: w.word);
+      for (final lang in ['ug', 'tr', 'en']) {
+        expect(w.meaningIn(lang), isNotEmpty, reason: '${w.word} $lang');
+      }
+      expect(w.exampleIn('en'), isNull);
+      expect(w.exampleIn('tr'), isNotEmpty);
+      expect(w.exampleIn('ug'), isNotEmpty);
     }
   });
 

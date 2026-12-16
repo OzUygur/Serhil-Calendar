@@ -9,6 +9,7 @@ import '../../data/repositories/demo_seeder.dart';
 import '../../data/repositories/providers.dart';
 import '../../services/notification_service.dart';
 import '../account/account_screen.dart';
+import '../install/install_sheet.dart';
 import 'backup.dart';
 import '../today/today_screen.dart';
 
@@ -49,6 +50,14 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AccountScreen())),
           ),
+          if (canOfferInstall(ref))
+            ListTile(
+              leading: const Icon(Icons.install_mobile_rounded),
+              title: Text(l.installApp),
+              subtitle: Text(l.installAppBody, maxLines: 2, overflow: TextOverflow.ellipsis),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showInstallSheet(context),
+            ),
           _header(context, l.language),
           // Instant language switch: the whole tree rebuilds and mirrors.
           Padding(

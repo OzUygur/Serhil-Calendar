@@ -7,6 +7,7 @@ import '../../core/widgets/common.dart';
 import '../../core/utils/haptics.dart';
 import '../../data/models/app_settings.dart';
 import '../../data/repositories/providers.dart';
+import '../install/install_sheet.dart';
 import '../settings/settings_screen.dart';
 import '../today/today_screen.dart';
 
@@ -99,6 +100,16 @@ class OnboardingScreen extends ConsumerWidget {
               },
               child: Text(l.getStarted),
             ),
+            // Web only: install as an app (hidden once installed).
+            if (canOfferInstall(ref)) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                icon: const Icon(Icons.install_mobile_rounded),
+                label: Text(l.installApp),
+                onPressed: () => showInstallSheet(context),
+              ),
+            ],
           ],
         ),
       ),

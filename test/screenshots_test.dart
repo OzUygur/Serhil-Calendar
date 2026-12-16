@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kalindar/app.dart';
 import 'package:kalindar/data/models/app_settings.dart';
 import 'package:kalindar/data/repositories/providers.dart';
+import 'package:kalindar/features/insights/insights_screen.dart';
 import 'package:kalindar/features/planner/planner_screen.dart';
 import 'package:kalindar/features/quick_add/quick_add_sheet.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +41,7 @@ final shots = <Shot>[
   const Shot('07_year_ug', UserRole.student, 'ug', tab: 1, view: CalendarViewType.year),
   const Shot('08_tasks_matrix_en_dark', UserRole.employee, 'en', tab: 2, theme: ThemeMode.dark, action: _openMatrix),
   const Shot('09_goals_tr', UserRole.manager, 'tr', tab: 3),
-  const Shot('10_insights_ug', UserRole.manager, 'ug', tab: 4),
+  const Shot('10_insights_ug', UserRole.manager, 'ug', action: _openInsights),
   Shot('11_quick_add_ug', UserRole.student, 'ug', action: (t) => _quickAdd(t, 'ئەتە سائەت 3 تە دوختۇرغا بارىمەن')),
   Shot('12_quick_add_en', UserRole.employee, 'en', action: (t) => _quickAdd(t, 'I am going to the doctor tomorrow at 3 PM')),
   const Shot('13_agenda_en', UserRole.employee, 'en', tab: 1, view: CalendarViewType.agenda),
@@ -57,6 +58,12 @@ Future<void> _openPlanner(WidgetTester tester) async {
 Future<void> _openPlannerScrolled(WidgetTester tester) async {
   await _openPlanner(tester);
   await tester.drag(find.byType(ListView).last, const Offset(0, -900));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openInsights(WidgetTester tester) async {
+  final ctx = tester.element(find.byType(NavigationBar));
+  Navigator.of(ctx).push(MaterialPageRoute<void>(builder: (_) => const InsightsScreen()));
   await tester.pumpAndSettle();
 }
 

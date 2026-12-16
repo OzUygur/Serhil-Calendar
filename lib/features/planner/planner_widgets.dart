@@ -13,6 +13,7 @@ import '../../data/models/habit.dart';
 import '../../data/repositories/providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'daily_facts.dart';
+import 'daily_word.dart';
 import 'daily_verses.dart';
 
 /// Card with a coloured header ribbon, like the sections of a paper planner.
@@ -120,7 +121,7 @@ class _GradientBar extends StatelessWidget {
 
 /// Verse / dua of the day: Arabic with vowel marks, meaning, source.
 /// What the daily card shows.
-enum DailyKind { verse, math, science }
+enum DailyKind { verse, math, science, english }
 
 /// Daily card: verse & dua, a math formula or a science fact. The tab that
 /// opens rotates by day; "show another" pages through the chosen kind.
@@ -146,6 +147,7 @@ class _VerseCardState extends ConsumerState<VerseCard> {
       DailyKind.verse => (dailyVerses.indexOf(verseFor(widget.day, offset: offset)), dailyVerses.length),
       DailyKind.math => (mathFacts.indexOf(factFor(mathFacts, widget.day, offset: offset)), mathFacts.length),
       DailyKind.science => (scienceFacts.indexOf(factFor(scienceFacts, widget.day, offset: offset)), scienceFacts.length),
+      DailyKind.english => (dailyWords.indexOf(wordFor(widget.day, offset: offset)), dailyWords.length),
     };
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -201,18 +203,21 @@ class _VerseCardState extends ConsumerState<VerseCard> {
         DailyKind.verse => Icons.menu_book_rounded,
         DailyKind.math => Icons.functions_rounded,
         DailyKind.science => Icons.science_outlined,
+        DailyKind.english => Icons.translate_rounded,
       };
 
   static Color _kindColor(DailyKind k) => switch (k) {
         DailyKind.verse => Brand.aqua,
         DailyKind.math => Brand.navy,
         DailyKind.science => Brand.limeDeep,
+        DailyKind.english => Brand.sky,
       };
 
   static String _kindLabel(AppLocalizations l, DailyKind k) => switch (k) {
         DailyKind.verse => l.insightVerse,
         DailyKind.math => l.insightMath,
         DailyKind.science => l.insightScience,
+        DailyKind.english => l.insightEnglish,
       };
 
   Widget _body(BuildContext context) {
@@ -241,6 +246,7 @@ class _VerseCardState extends ConsumerState<VerseCard> {
             textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
       ]);
     }
+    if (_kind == DailyKind.english) return _wordBody(context, wordFor(widget.day, offset: offset));
     final fact = _kind == DailyKind.math ? factFor(mathFacts, widget.day, offset: offset) : factFor(scienceFacts, widget.day, offset: offset);
     final color = _kindColor(_kind);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -272,6 +278,80 @@ class _VerseCardState extends ConsumerState<VerseCard> {
       ),
       const SizedBox(height: 10),
       Text(fact.meaningIn(lang), textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+    ]);
+  }
+
+  Widget _wordBody(BuildContext context, DailyWord w) {
+    final l = context.l10n;
+    final lang = context.lang;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    final ink = dark ? scheme.primary : Brand.navy;
+    final accent = dark ? scheme.secondary : Brand.aqua;
+    final pos = switch (w.pos) {
+      WordPos.noun => l.posNoun,
+      WordPos.verb => l.posVerb,
+      WordPos.adj => l.posAdj,
+      WordPos.adv => l.posAdv,
+    };
+    final translation = w.exampleIn(lang);
+
+    Widget chips(String label, List<String> words, Color color) => Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              width: 112,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(label, style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
+              ),
+            ),
+            Expanded(
+              child: Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final x in words)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: dark ? 0.18 : 0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(x, textDirection: TextDirection.ltr, style: TextStyle(fontFamily: 'Roboto', fontWeight: FontWeight.w600, color: ink)),
+                  ),
+              ]),
+            ),
+          ]),
+        );
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(
+          color: accent.withValues(alpha: dark ? 0.12 : 0.08),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: accent.withValues(alpha: 0.3)),
+        ),
+        child: Column(children: [
+          Text(w.word,
+              textDirection: TextDirection.ltr,
+              style: TextStyle(fontFamily: 'Roboto', fontSize: 30, fontWeight: FontWeight.w800, color: ink, letterSpacing: 0.5)),
+          Text(pos, style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant, fontStyle: FontStyle.italic)),
+          const SizedBox(height: 6),
+          Text(w.meaningIn(lang), textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+        ]),
+      ),
+      if (w.synonyms.isNotEmpty) chips(l.wordSynonyms, w.synonyms, Brand.limeDeep),
+      if (w.antonyms.isNotEmpty) chips(l.wordAntonyms, w.antonyms, Colors.redAccent),
+      const SizedBox(height: 10),
+      Text(l.wordExample, style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
+      const SizedBox(height: 4),
+      Text('“${w.example}”',
+          textDirection: TextDirection.ltr,
+          style: TextStyle(fontFamily: 'Roboto', fontSize: 16, fontStyle: FontStyle.italic, color: ink)),
+      if (translation != null) ...[
+        const SizedBox(height: 2),
+        Text(translation, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+      ],
     ]);
   }
 }

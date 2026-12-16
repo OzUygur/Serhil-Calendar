@@ -53,3 +53,8 @@ android/key.properties
 *.keystore
 deploy/.env
 deploy/data/
+
+# Android signing key and built downloads (server only, never commit)
+/android/key.properties
+/deploy/android-signing/
+/deploy/downloads/

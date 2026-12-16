@@ -29,6 +29,36 @@
     @media (prefers-color-scheme: dark) { html, body { background: #000; } #splash .track { border-color: rgba(255,255,255,.06); } }
     @media (prefers-reduced-motion: reduce) { #splash .ring { animation-duration: 4s; } }
   </style>
+  <script>
+    // "Install the app": keep the browser's install event for the in-app button.
+    (function () {
+      var deferred = null;
+      var standalone = function () {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      };
+      var ua = navigator.userAgent;
+      var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        window.dispatchEvent(new Event('serhil-installable'));
+      });
+      window.addEventListener('appinstalled', function () { deferred = null; });
+      window.serhilIsAndroid = function () { return /android/i.test(ua); };
+      window.serhilInstallState = function () {
+        if (standalone()) return 'installed';
+        if (deferred) return 'prompt';
+        return ios ? 'ios' : 'manual';
+      };
+      window.serhilInstallRun = function () {
+        if (!deferred) return Promise.resolve('unavailable');
+        var e = deferred;
+        deferred = null;
+        e.prompt();
+        return e.userChoice.then(function (c) { return c.outcome; }, function () { return 'dismissed'; });
+      };
+    })();
+  </script>
 </head>
 <body>
   <div id="splash"><div class="wrap"><div class="track"></div><div class="ring"></div><img src="logo.png" alt=""></div></div>

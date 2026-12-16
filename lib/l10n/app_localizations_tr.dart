@@ -1062,6 +1062,66 @@ class AppLocalizationsTr extends AppLocalizations {
   String get insightScience => 'Fen';
 
   @override
+  String get insightEnglish => 'İngilizce';
+
+  @override
+  String get wordSynonyms => 'Eş anlamlılar';
+
+  @override
+  String get wordAntonyms => 'Zıt anlamlılar';
+
+  @override
+  String get wordExample => 'Örnek cümle';
+
+  @override
+  String get posNoun => 'isim';
+
+  @override
+  String get posVerb => 'fiil';
+
+  @override
+  String get posAdj => 'sıfat';
+
+  @override
+  String get posAdv => 'zarf';
+
+  @override
+  String get installApp => 'Uygulamayı yükle';
+
+  @override
+  String get installAppBody =>
+      'Serhil Calendar\'ı ana ekranınıza ya da masaüstünüze ekleyin. Normal bir uygulama gibi kendi penceresinde açılır.';
+
+  @override
+  String get installNow => 'Yükle';
+
+  @override
+  String get installDone =>
+      'Uygulama yüklendi. Ana ekranınızdan açabilirsiniz.';
+
+  @override
+  String get installIosStep1 =>
+      'Safari\'de Paylaş düğmesine (ok işaretli kare) dokunun.';
+
+  @override
+  String get installIosStep2 => '“Ana Ekrana Ekle”yi seçin.';
+
+  @override
+  String get installIosStep3 =>
+      '“Ekle”ye dokunun. Serhil Calendar simgesi ana ekranınızda belirir.';
+
+  @override
+  String get installManual =>
+      'Tarayıcınızın menüsünü (⋮ veya ⋯) açın ve “Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin.';
+
+  @override
+  String get downloadApk => 'Android için indir (APK)';
+
+  @override
+  String get downloadApkHint =>
+      'İndirdikten sonra dosyayı açın. Android sorarsa bu kaynaktan uygulama yüklemeye izin verin.';
+
+  @override
   String priorityHint(Object n) {
     return '$n. en önemli iş…';
   }
@@ -1117,7 +1177,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get showDailyVerseBody =>
-      'Her gün bir ayet veya dua, bir matematik formülü ve bir fen bilgisi';
+      'Her gün bir ayet veya dua, bir matematik formülü, bir fen bilgisi ve bir İngilizce kelime';
 
   @override
   String get openPlanner => 'Planlayıcıyı aç';
